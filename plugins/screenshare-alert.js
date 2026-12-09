@@ -1,7 +1,7 @@
 // @description Notifies you when someone starts sharing their screen or turns their camera on (port of IllegalCord's ScreenShareAlert)
-// @version 1.0.0
+// @version 1.0.1
 // @author zerobun
-// @permissions gateway
+// @permissions gateway discord-read
 
 const settings = phoenix.settings.define({
   stream: { type: "switch", title: "Screen share alerts", default: true },
