@@ -81,7 +81,7 @@
     "description": "Notifies you when someone starts sharing their screen or turns their camera on (port of IllegalCord's ScreenShareAlert)",
     "format": "js",
     "url": "screenshare-alert.js",
-    "sha256": "2d75208f026ff7dfb336c109b576caa31479871729d5718b5c652a5f0d552fba"
+    "sha256": "ebce4ee1fc4fbd1974584339790f73a3038f756546120e430991f7241c75c24d"
   },
   {
     "name": "sed-edit",
