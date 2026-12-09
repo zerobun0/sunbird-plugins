@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sunbird-plugins</title>
+<meta name="description" content="Ports of Vencord, Equicord, IllegalCord and Valenced plugins for Sunbird on Discord Phoenix.">
+<style>
+  :root { --bg:#0e0f13; --panel:#16181e; --line:#262a33; --text:#e7e9ee; --muted:#9aa1ad; --accent:#f2b544; --accent-ink:#1a1405; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f6f5f1; --panel:#fff; --line:#e2dfd6; --text:#1b1c20; --muted:#5f6470; --accent:#b8740b; --accent-ink:#fff; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:56px 20px 80px; }
+  h1 { font-size:clamp(2rem, 5vw, 3rem); letter-spacing:-0.02em; margin:0 0 8px; }
+  .lede { color:var(--muted); max-width:60ch; margin:0 0 32px; }
+  .install { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:40px; }
+  .install ol { margin:8px 0 0; padding-left:20px; }
+  .repo { display:inline-flex; align-items:center; gap:10px; margin-top:12px; }
+  code { font:0.92em ui-monospace, "Cascadia Code", Consolas, monospace; background:color-mix(in srgb, var(--line) 60%, transparent); padding:2px 6px; border-radius:6px; }
+  button { font:600 0.9rem inherit; border:0; border-radius:999px; padding:8px 14px; background:var(--accent); color:var(--accent-ink); cursor:pointer; transition:transform .15s ease, filter .15s ease; }
+  button:hover { filter:brightness(1.08); } button:active { transform:scale(.97); }
+  h2 { font-size:1.15rem; margin:40px 0 12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:12px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card b { display:block; font-family:ui-monospace, Consolas, monospace; font-size:.92rem; margin-bottom:4px; }
+  .card span { color:var(--muted); font-size:.9rem; }
+  .card a { font-size:.85rem; color:var(--accent); text-decoration:none; }
+  footer { color:var(--muted); font-size:.85rem; margin-top:48px; }
+  a { color:var(--accent); }
+  @media (prefers-reduced-motion: reduce) { button { transition:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>sunbird-plugins</h1>
+  <p class="lede">Ports of IllegalCord, Equicord, Vencord and Valenced plugins for <a href="https://github.com/sunbird-tools/sunbird">Sunbird</a>, the mod for Discord's native Phoenix client. Desktop and phone.</p>
+
+  <section class="install">
+    <strong>Install with auto-updates</strong>
+    <ol>
+      <li>Open Discord through Sunbird.</li>
+      <li>Settings → Sunbird → Repositories → add the repo below.</li>
+      <li>Install the plugins you want. They update with every release.</li>
+    </ol>
+    <div class="repo"><code id="repo">zerobun0/sunbird-plugins</code><button type="button" id="copy">Copy</button></div>
+  </section>
+
+  <h2 id="count">Plugins</h2>
+  <div class="grid" id="list"><span class="card"><span>Loading the latest release…</span></span></div>
+
+  <footer>Client mods break Discord's Terms of Service. Use at your own risk. Not affiliated with Discord or Sunbird. GPL-3.0-or-later · <a href="https://github.com/zerobun0/sunbird-plugins">Source</a></footer>
+</main>
+<script>
+  const copy = document.getElementById("copy");
+  copy.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(document.getElementById("repo").textContent);
+    copy.textContent = "Copied"; setTimeout(() => (copy.textContent = "Copy"), 1500);
+  });
+  const base = "https://github.com/zerobun0/sunbird-plugins/releases/latest/download/";
+  // scripts/build-index.mjs writes the same index next to this page.
+  fetch("external.json").then((r) => r.ok ? r.json() : []).then((list) => {
+    const el = document.getElementById("list");
+    el.textContent = "";
+    document.getElementById("count").textContent = `Plugins (${list.length})`;
+    for (const p of list) {
+      const card = document.createElement("div"); card.className = "card";
+      const b = document.createElement("b"); b.textContent = p.name;
+      const s = document.createElement("span"); s.textContent = p.description;
+      const a = document.createElement("a"); a.href = base + p.url; a.textContent = "Single file";
+      card.append(b, s, document.createElement("br"), a); el.append(card);
+    }
+  });
+</script>
+</body>
+</html>

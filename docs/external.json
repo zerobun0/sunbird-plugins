@@ -1,0 +1,149 @@
+[
+  {
+    "name": "copy-tools",
+    "description": "\"Copy author ID\" and \"Copy author's bio\" in the message menu, \"Copy user ID\" / \"Copy bio\" on people (desktop) (ports of Valenced's Fast Copy User ID and Copy Bios)",
+    "format": "js",
+    "url": "copy-tools.js",
+    "sha256": "135e0a4e2521690cf2da4c102b24a56eec13e461bee458f1dab353b1c258c587"
+  },
+  {
+    "name": "detect-block",
+    "description": "Shows on a profile (and in the user menu on desktop) whether that person has blocked you: Discord returns no profile to people they block (port of IllegalCord's DetectBlock)",
+    "format": "js",
+    "url": "detect-block.js",
+    "sha256": "fc1ad87d81b030a532d5f48ec0cedf0bde7208d21aeab06d157bf1dfa5acc787"
+  },
+  {
+    "name": "export-messages",
+    "description": "/export N shows the last N messages of this channel as text you can copy (port of Equicord's ExportMessages)",
+    "format": "js",
+    "url": "export-messages.js",
+    "sha256": "0cab9b5724f0ed8f9914c7694a9c6a460fcd1c56704195c52968644d217b34e3"
+  },
+  {
+    "name": "file-download",
+    "description": "\"Download attachments\" and \"Download voice message\" in the message menu: opens the file in your browser on desktop, copies the link on phones (ports of Vencord's DirectFileDownload and VoiceDownload)",
+    "format": "js",
+    "url": "file-download.js",
+    "sha256": "2e7893ef4aa3618b31990d185f7c02f5c772e51a066de905d1332e59bd97548f"
+  },
+  {
+    "name": "google-that",
+    "description": "/google, /ddg and /lmgtfy send a search link for your text (port of IllegalCord's GoogleThat)",
+    "format": "js",
+    "url": "google-that.js",
+    "sha256": "7ecb6b3009c753534fd02f14807da5a2154918bd99da616fb0e44e5f2f5b1129"
+  },
+  {
+    "name": "hypesquad-switcher",
+    "description": "/hypesquad bravery|brilliance|balance|leave switches your HypeSquad house badge (port of Valenced's HypeSquad Switcher)",
+    "format": "js",
+    "url": "hypesquad-switcher.js",
+    "sha256": "85d433b2133f155c3491db123bd8e535a9b60c58fc4d3cb2d185faeade8ef50d"
+  },
+  {
+    "name": "last-active",
+    "description": "Finds someone's last message in this server or DM: user menu on desktop, or /lastactive @user anywhere (port of Equicord's LastActive)",
+    "format": "js",
+    "url": "last-active.js",
+    "sha256": "d58f139df31cec1163c2ffb48bbd582e3d5d1b22732ea1ae2d7adfde030367ab"
+  },
+  {
+    "name": "local-edit-delete",
+    "description": "\"Delete locally\" and \"Edit locally\" in the message menu: change what you see on this device only, nothing is sent (port of Valenced's Local Edit Delete)",
+    "format": "js",
+    "url": "local-edit-delete.js",
+    "sha256": "d36d421cefd2d3a05f4d7d1dd1e3b410dc4d867981ca86f36ce5abc74cda5c5e"
+  },
+  {
+    "name": "message-reminders",
+    "description": "\"Remind me\" in the message menu: pick 30 min, 1 h, 3 h or tomorrow and get a notification with the message then. Kept across restarts (port of Valenced's Message Reminders)",
+    "format": "js",
+    "url": "message-reminders.js",
+    "sha256": "beeea2fab219cf3df9cadff06587bf5a24aa34d9ab375ccc81d07bcd9f82cbb7"
+  },
+  {
+    "name": "quoter",
+    "description": "\"Quote\" in the message menu copies the message as a > quote with its author, ready to paste (port of Valenced's Quoter)",
+    "format": "js",
+    "url": "quoter.js",
+    "sha256": "eb5186bb40f574d29b6987475869d0c46d201fedf19d7f44a565693df9f6adb7"
+  },
+  {
+    "name": "scheduled-messages",
+    "description": "/schedule 10m your text sends it later (s, m, h, d). Kept across restarts; sends while Discord is open (port of IllegalCord's ScheduledMessages)",
+    "format": "js",
+    "url": "scheduled-messages.js",
+    "sha256": "601d0b687e3e9a438b8bcf1c19c1efa022029cb84fe107913bd03fdfaa637453"
+  },
+  {
+    "name": "screenshare-alert",
+    "description": "Notifies you when someone starts sharing their screen or turns their camera on (port of IllegalCord's ScreenShareAlert)",
+    "format": "js",
+    "url": "screenshare-alert.js",
+    "sha256": "12d043fcb7d913e16786a76cd1ddc3fb25bffe83d0797c1c6e30e3bd0cdc6bb5"
+  },
+  {
+    "name": "sed-edit",
+    "description": "Send s/old/new (or s/old/new/g, /i) to edit your last message in the channel instead of sending it (port of IllegalCord's SedEnhanced)",
+    "format": "js",
+    "url": "sed-edit.js",
+    "sha256": "0fff1b2cbee706ccf15f7aa3ae7fe1036138ac9d7975e592bfbecc11094a734b"
+  },
+  {
+    "name": "show-connections",
+    "description": "Lists a person's connected accounts (Steam, Spotify, GitHub...) on their profile (port of Vencord's ShowConnections)",
+    "format": "js",
+    "url": "show-connections.js",
+    "sha256": "e6008fd6fc0e51dd5387964c006ae29eda3c8d22a7f0dd0ea82dd6491e29bc5a"
+  },
+  {
+    "name": "silent-delete",
+    "description": "\"Silent delete\" in your messages' menu and /silentpurge N: sends a throwaway \"** **\", deletes it, then deletes your message, to throw off message loggers (port of IllegalCord's SilentDelete)",
+    "format": "js",
+    "url": "silent-delete.js",
+    "sha256": "b76c61cbe60fe71734c7e62661f378db5a3d3a6c01529844ea9d5441f6e89b47"
+  },
+  {
+    "name": "silent-edit",
+    "description": "/silentedit new text: reposts your last message in this channel with the new text and deletes the original, so there is no (edited) tag and loggers keep nothing (port of IllegalCord's SilentEdit)",
+    "format": "js",
+    "url": "silent-edit.js",
+    "sha256": "b5feb192bc2b3cf12f71fa85a72574fd55df652aedd21811a3621d0405088e06"
+  },
+  {
+    "name": "split-large-messages",
+    "description": "Splits messages over Discord's length limit into several messages instead of refusing them (port of IllegalCord's SplitLargeMessages)",
+    "format": "js",
+    "url": "split-large-messages.js",
+    "sha256": "806dc233517d2d3d880893e241a472435ee6ee62b9074b724118bf4595c9db6e"
+  },
+  {
+    "name": "timezones",
+    "description": "Save someone's timezone with /tz set @user +1 and see their local time on their profile and with /tz @user (port of Valenced's Timezones)",
+    "format": "js",
+    "url": "timezones.js",
+    "sha256": "a6c6938b30dfdaf77e06223bcda552fa6ccc44f557999d40160fa5218a5f3e93"
+  },
+  {
+    "name": "voice-server-info",
+    "description": "/voiceserver shows which Discord voice server and region your call is on (port of IllegalCord's VoiceServerInfo)",
+    "format": "js",
+    "url": "voice-server-info.js",
+    "sha256": "b83ee446c502669d5dee8000ec80f93c1af7554c5044ec5e3ff4a9809a7674b5"
+  },
+  {
+    "name": "who-reacted",
+    "description": "\"Who reacted\" in the message menu lists everyone behind each reaction (port of Vencord's WhoReacted)",
+    "format": "js",
+    "url": "who-reacted.js",
+    "sha256": "611667075b3c773c7e1faa95fc62e351aec7e7fd13a0773dd653ccd0aa4514f0"
+  },
+  {
+    "name": "whos-watching",
+    "description": "While you stream: /watching lists who is watching, with an alert when someone joins or leaves (port of Equicord's WhosWatching)",
+    "format": "js",
+    "url": "whos-watching.js",
+    "sha256": "92376305d509785a362e8022acdf2505caf321db49e837b925709837a948d030"
+  }
+]
