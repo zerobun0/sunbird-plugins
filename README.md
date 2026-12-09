@@ -4,6 +4,18 @@ Plugins for [Sunbird](https://github.com/sunbird-tools/sunbird), the mod for Dis
 client (Phoenix), on Windows, Linux, macOS, Android and iOS. They are ports of Vencord, Equicord,
 IllegalCord and Valenced plugins that have no Sunbird version yet.
 
+**New PC, everything in one go (Windows 10/11):** download and double-click
+[`install.bat`](https://zerobun0.github.io/sunbird-plugins/install.bat), or paste this in PowerShell:
+
+```
+irm https://zerobun0.github.io/sunbird-plugins/install.ps1 | iex
+```
+
+It installs Discord Phoenix (from Discord's own server when PowerShell 7 is present, otherwise the installer
+Sunbird's site links to; SHA-256 checked either way), installs Sunbird from its GitHub release, and adds this
+repo with all its plugins. Your normal Discord is not touched. Open Discord with the **Sunbird** shortcut afterwards.
+Undo: `%LOCALAPPDATA%\Sunbird\sunbird.exe --uninstall`.
+
 **Desktop (auto-updates):** in Discord, open **Settings → Sunbird → Repositories**, add
 `zerobun0/sunbird-plugins`, then install the plugins you want from it. Sunbird checks the latest
 release of this repo for updates and verifies every file against the SHA-256 in `external.json`.
