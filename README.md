@@ -4,12 +4,15 @@ Plugins for [Sunbird](https://github.com/sunbird-tools/sunbird), the mod for Dis
 client (Phoenix), on Windows, Linux, macOS, Android and iOS. They are ports of Vencord, Equicord,
 IllegalCord and Valenced plugins that have no Sunbird version yet.
 
-**Install and auto-update:** in Discord, open **Settings → Sunbird → Repositories**, add
+**Desktop (auto-updates):** in Discord, open **Settings → Sunbird → Repositories**, add
 `zerobun0/sunbird-plugins`, then install the plugins you want from it. Sunbird checks the latest
 release of this repo for updates and verifies every file against the SHA-256 in `external.json`.
 
-Single files also work: **Settings → Sunbird → Install plugin** with a link from the
-[latest release](https://github.com/zerobun0/sunbird-plugins/releases/latest), but those don't update.
+**Android / iOS:** Sunbird's mobile settings have no Repositories page yet. Use **Settings → Sunbird →
+Install plugin** with a link to a file from the
+[latest release](https://github.com/zerobun0/sunbird-plugins/releases/latest) (these don't auto-update),
+or with the Remote debug shell on: `adb forward tcp:4242 tcp:4242` and
+`curl -X PUT --data-binary @silent-edit.js http://127.0.0.1:4242/plugins/silent-edit`.
 
 ## Plugins
 
