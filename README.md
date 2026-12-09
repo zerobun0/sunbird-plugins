@@ -1,30 +1,43 @@
 # sunbird-plugins
 
-Plugins for [Sunbird](https://github.com/sunbird-tools/sunbird), the mod for Discord's new native
-client (Phoenix), on Windows, Linux, macOS, Android and iOS. They are ports of Vencord, Equicord,
-IllegalCord and Valenced plugins that have no Sunbird version yet.
+Discord's new native app (**Phoenix**) with [Sunbird](https://github.com/sunbird-tools/sunbird) mods,
+plus **21 extra plugins** ported from Vencord, Equicord, IllegalCord and Valenced that have no Sunbird
+version yet.
 
-**New PC, everything in one go (Windows 10/11):** download and double-click
-[`install.bat`](https://zerobun0.github.io/sunbird-plugins/install.bat), or paste this in PowerShell:
+### 👉 [Install page: zerobun0.github.io/sunbird-plugins](https://zerobun0.github.io/sunbird-plugins/)
 
-```
-irm https://zerobun0.github.io/sunbird-plugins/install.ps1 | iex
-```
+## Install
 
-It installs Discord Phoenix (from Discord's own server when PowerShell 7 is present, otherwise the installer
-Sunbird's site links to; SHA-256 checked either way), installs Sunbird from its GitHub release, and adds this
-repo with all its plugins. Your normal Discord is not touched. Open Discord with the **Sunbird** shortcut afterwards.
-Undo: `%LOCALAPPDATA%\Sunbird\sunbird.exe --uninstall`.
+| You have | Do this |
+|---|---|
+| 📱 **Android phone** | [**Download the APK**](https://github.com/zerobun0/sunbird-plugins/releases/download/android-v2/discord-phoenix-sunbird-arm64.apk) (274 MB) on your phone, open it, allow "install unknown apps" if asked, open **Discord Phoenix** and log in. |
+| 💻 **Windows 10/11** | [**Download install.bat**](https://zerobun0.github.io/sunbird-plugins/install.bat) and double-click it. Then open Discord with the **Sunbird** shortcut. |
+| 🧩 **Sunbird already** | **Settings → Sunbird → Repositories**, add `zerobun0/sunbird-plugins`, install the plugins you want. They auto-update. |
 
-**Desktop (auto-updates):** in Discord, open **Settings → Sunbird → Repositories**, add
-`zerobun0/sunbird-plugins`, then install the plugins you want from it. Sunbird checks the latest
-release of this repo for updates and verifies every file against the SHA-256 in `external.json`.
+Your normal Discord is never replaced: Discord Phoenix installs as a separate app on both Windows and Android.
 
-**Android / iOS:** Sunbird's mobile settings have no Repositories page yet. Use **Settings → Sunbird →
-Install plugin** with a link to a file from the
-[latest release](https://github.com/zerobun0/sunbird-plugins/releases/latest) (these don't auto-update),
-or with the Remote debug shell on: `adb forward tcp:4242 tcp:4242` and
+<details>
+<summary>More detail: what each installer does</summary>
+
+**Android APK** ([release page](https://github.com/zerobun0/sunbird-plugins/releases/tag/android-v2)):
+Discord 359.1 Alpha patched with sunbird.tools' own patcher, package `com.discord.phoenix`, arm64,
+Android 9+. Comes with Sunbird's catalog plugins and all 21 from this repo. SHA-256
+`6cc11d83c567b966d14b94aab6404cf69ea76e9dcc729677f60c954ec6b050ac`. Plugins in the APK don't
+auto-update: Sunbird's phone settings have no Repositories page yet, so update with **Settings →
+Sunbird → Install plugin** and a file link from the
+[latest release](https://github.com/zerobun0/sunbird-plugins/releases/latest), or with the Remote
+debug shell on: `adb forward tcp:4242 tcp:4242` and
 `curl -X PUT --data-binary @silent-edit.js http://127.0.0.1:4242/plugins/silent-edit`.
+
+**Windows installer** (same as `irm https://zerobun0.github.io/sunbird-plugins/install.ps1 | iex` in
+PowerShell): installs Discord Phoenix (from Discord's own server when PowerShell 7 is present,
+otherwise the installer Sunbird's site links to; SHA-256 checked either way), installs Sunbird from its
+GitHub release, and adds this repo with all its plugins. If SmartScreen warns, click **More info →
+Run anyway**.
+
+**Repository:** Sunbird checks the latest release of this repo for updates and verifies every file
+against the SHA-256 in `external.json`.
+</details>
 
 ## Plugins
 
@@ -72,6 +85,15 @@ LimitlessScreenshare pickers (FakeNitro covers quality), BetterYouTubeEmbeds, Di
 DisableCameras, FixImagesQuality, ImageZoom, SaveFavoriteGifs, SongSpotlight, StartupTimings,
 VoiceStats, WebRTCLeakPrevent, and Valenced's UI plugins (Better Calls, YouBar+, Shiki Codeblocks,
 Playback Speed, PetPet, Spotify Tools…).
+
+## Questions
+
+- **Plugins don't show up on Windows.** Open Discord with the **Sunbird** shortcut, not Discord.exe
+  directly. Sunbird only loads when it starts the app.
+- **Remove it.** Windows: `%LOCALAPPDATA%\Sunbird\sunbird.exe --uninstall`, then delete
+  `%LOCALAPPDATA%\DiscordPhoenix`. Android: uninstall "Discord Phoenix" like any app.
+- **Something broke.** [Open an issue](https://github.com/zerobun0/sunbird-plugins/issues) with the
+  plugin name, your device and what you saw.
 
 ## Develop
 

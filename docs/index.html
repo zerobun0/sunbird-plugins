@@ -4,70 +4,121 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sunbird-plugins</title>
-<meta name="description" content="Ports of Vencord, Equicord, IllegalCord and Valenced plugins for Sunbird on Discord Phoenix.">
+<meta name="description" content="Discord Phoenix with Sunbird for Windows and Android, plus 21 extra plugins ported from Vencord, Equicord, IllegalCord and Valenced.">
 <style>
   :root { --bg:#0e0f13; --panel:#16181e; --line:#262a33; --text:#e7e9ee; --muted:#9aa1ad; --accent:#f2b544; --accent-ink:#1a1405; }
   @media (prefers-color-scheme: light) { :root { --bg:#f6f5f1; --panel:#fff; --line:#e2dfd6; --text:#1b1c20; --muted:#5f6470; --accent:#b8740b; --accent-ink:#fff; } }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 ui-sans-serif, system-ui, "Segoe UI", sans-serif; }
-  main { max-width:880px; margin:0 auto; padding:56px 20px 80px; }
+  main { max-width:920px; margin:0 auto; padding:56px 20px 80px; }
   h1 { font-size:clamp(2rem, 5vw, 3rem); letter-spacing:-0.02em; margin:0 0 8px; }
-  .lede { color:var(--muted); max-width:60ch; margin:0 0 32px; }
-  .install { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:40px; }
-  .install ol { margin:8px 0 0; padding-left:20px; }
-  .repo { display:inline-flex; align-items:center; gap:10px; margin-top:12px; }
-  code { font:0.92em ui-monospace, "Cascadia Code", Consolas, monospace; background:color-mix(in srgb, var(--line) 60%, transparent); padding:2px 6px; border-radius:6px; }
-  button { font:600 0.9rem inherit; border:0; border-radius:999px; padding:8px 14px; background:var(--accent); color:var(--accent-ink); cursor:pointer; transition:transform .15s ease, filter .15s ease; }
-  button:hover { filter:brightness(1.08); } button:active { transform:scale(.97); }
-  h2 { font-size:1.15rem; margin:40px 0 12px; }
+  .lede { color:var(--muted); max-width:62ch; margin:0 0 28px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 14px; }
+  .tab { background:transparent; color:var(--muted); border:1px solid var(--line); }
+  .tab[aria-selected="true"] { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .install { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-bottom:16px; }
+  .install[hidden] { display:none; }
+  .install h3 { margin:0 0 4px; font-size:1.05rem; }
+  .install ol { margin:10px 0 0; padding-left:20px; }
+  .install li { margin:4px 0; }
+  .note { color:var(--muted); font-size:.9rem; margin:12px 0 0; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px; }
+  code { font:0.92em ui-monospace, "Cascadia Code", Consolas, monospace; background:color-mix(in srgb, var(--line) 60%, transparent); padding:2px 6px; border-radius:6px; overflow-wrap:anywhere; }
+  button, .btn { font:600 0.9rem inherit; font-family:inherit; border:0; border-radius:999px; padding:8px 14px; background:var(--accent); color:var(--accent-ink); cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, filter .15s ease, background .15s ease; }
+  button:hover, .btn:hover { filter:brightness(1.08); } button:active, .btn:active { transform:scale(.97); }
+  .btn.big { padding:12px 20px; font-size:1rem; }
+  .btn small { font-weight:500; opacity:.8; }
+  h2 { font-size:1.15rem; margin:44px 0 12px; }
   .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); gap:12px; }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
   .card b { display:block; font-family:ui-monospace, Consolas, monospace; font-size:.92rem; margin-bottom:4px; }
   .card span { color:var(--muted); font-size:.9rem; }
   .card a { font-size:.85rem; color:var(--accent); text-decoration:none; }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-bottom:8px; }
+  summary { cursor:pointer; font-weight:600; }
+  details p { color:var(--muted); margin:8px 0 2px; }
   footer { color:var(--muted); font-size:.85rem; margin-top:48px; }
   a { color:var(--accent); }
-  @media (prefers-reduced-motion: reduce) { button { transition:none; } }
+  :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce) { button, .btn { transition:none; } }
 </style>
 </head>
 <body>
 <main>
   <h1>sunbird-plugins</h1>
-  <p class="lede">Ports of IllegalCord, Equicord, Vencord and Valenced plugins for <a href="https://github.com/sunbird-tools/sunbird">Sunbird</a>, the mod for Discord's native Phoenix client. Desktop and phone.</p>
+  <p class="lede">Discord's new native app (Phoenix) with <a href="https://github.com/sunbird-tools/sunbird">Sunbird</a> mods, plus 21 extra plugins ported from IllegalCord, Equicord, Vencord and Valenced. Pick your device:</p>
 
-  <section class="install">
-    <strong>New PC: everything in one go (Windows)</strong>
-    <p style="margin:8px 0 0">Download <a href="install.bat">install.bat</a> and double-click it, or paste in PowerShell:</p>
-    <div class="repo"><code id="oneliner">irm https://zerobun0.github.io/sunbird-plugins/install.ps1 | iex</code><button type="button" id="copy2">Copy</button></div>
-    <p style="margin:10px 0 0;color:var(--muted);font-size:.9rem">Installs Discord Phoenix, Sunbird and these plugins. Your normal Discord is not touched. Open Discord with the Sunbird shortcut afterwards.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab" role="tab" data-tab="android" aria-selected="false">Android phone</button>
+    <button type="button" class="tab" role="tab" data-tab="windows" aria-selected="true">Windows PC</button>
+    <button type="button" class="tab" role="tab" data-tab="have" aria-selected="false">Already have Sunbird</button>
+  </div>
+
+  <section class="install" id="tab-android" hidden>
+    <h3>Android: download the app</h3>
+    <div class="row">
+      <a class="btn big" href="https://github.com/zerobun0/sunbird-plugins/releases/download/android-v2/discord-phoenix-sunbird-arm64.apk">Download APK <small>274 MB</small></a>
+    </div>
+    <ol>
+      <li>Tap the button on your phone and open the file when it's downloaded.</li>
+      <li>If Android asks, allow your browser to <em>install unknown apps</em>.</li>
+      <li>Open <strong>Discord Phoenix</strong> and log in. Your normal Discord stays installed next to it.</li>
+    </ol>
+    <p class="note">Android 9 or newer, 64-bit phones (almost every phone from 2019 on). Comes with Sunbird's own plugins and all 21 from this repo. SHA-256 <code>6cc11d83c567b966d14b94aab6404cf69ea76e9dcc729677f60c954ec6b050ac</code> · <a href="https://github.com/zerobun0/sunbird-plugins/releases/tag/android-v2">release page</a></p>
   </section>
 
-  <section class="install">
-    <strong>Already have Sunbird: install with auto-updates</strong>
+  <section class="install" id="tab-windows">
+    <h3>Windows 10/11: everything in one go</h3>
+    <div class="row">
+      <a class="btn big" href="install.bat" download>Download install.bat</a>
+      <span class="note" style="margin:0">then double-click it</span>
+    </div>
+    <p style="margin:14px 0 0">Or paste this into PowerShell:</p>
+    <div class="row"><code id="oneliner">irm https://zerobun0.github.io/sunbird-plugins/install.ps1 | iex</code><button type="button" data-copy="oneliner">Copy</button></div>
+    <p class="note">Installs Discord Phoenix (SHA-256 checked), Sunbird, and every plugin here. Your normal Discord is not touched. Afterwards open Discord with the <strong>Sunbird</strong> shortcut. If Windows SmartScreen warns, click <em>More info → Run anyway</em>.</p>
+  </section>
+
+  <section class="install" id="tab-have" hidden>
+    <h3>Already have Sunbird: add the repo (auto-updates)</h3>
     <ol>
       <li>Open Discord through Sunbird.</li>
       <li>Settings → Sunbird → Repositories → add the repo below.</li>
       <li>Install the plugins you want. They update with every release.</li>
     </ol>
-    <div class="repo"><code id="repo">zerobun0/sunbird-plugins</code><button type="button" id="copy">Copy</button></div>
+    <div class="row"><code id="repo">zerobun0/sunbird-plugins</code><button type="button" data-copy="repo">Copy</button></div>
+    <p class="note">On phones there is no Repositories page yet: use Settings → Sunbird → Install plugin with a “Single file” link from the list below.</p>
   </section>
 
   <h2 id="count">Plugins</h2>
   <div class="grid" id="list"><span class="card"><span>Loading the latest release…</span></span></div>
 
-  <footer>Client mods break Discord's Terms of Service. Use at your own risk. Not affiliated with Discord or Sunbird. GPL-3.0-or-later · <a href="https://github.com/zerobun0/sunbird-plugins">Source</a></footer>
+  <h2>Questions</h2>
+  <details><summary>Will this replace or break my normal Discord?</summary><p>No. On Windows and Android, Discord Phoenix installs as a separate app. Your normal Discord keeps working.</p></details>
+  <details><summary>How do I remove it?</summary><p>Windows: run <code>%LOCALAPPDATA%\Sunbird\sunbird.exe --uninstall</code>, then delete <code>%LOCALAPPDATA%\DiscordPhoenix</code>. Android: uninstall “Discord Phoenix” like any app.</p></details>
+  <details><summary>Plugins don't show up on Windows</summary><p>Open Discord with the <strong>Sunbird</strong> shortcut, not Discord.exe directly. Sunbird only loads when it starts the app.</p></details>
+  <details><summary>Can my account get banned?</summary><p>Client mods break Discord's Terms of Service. Bans for them are rare, but possible. Use at your own risk.</p></details>
+
+  <footer>Not affiliated with Discord or Sunbird. GPL-3.0-or-later · <a href="https://github.com/zerobun0/sunbird-plugins">Source</a> · <a href="https://github.com/zerobun0/sunbird-plugins/issues">Report a problem</a></footer>
 </main>
 <script>
-  const copy = document.getElementById("copy");
-  copy.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(document.getElementById("repo").textContent);
-    copy.textContent = "Copied"; setTimeout(() => (copy.textContent = "Copy"), 1500);
-  });
-  const copy2 = document.getElementById("copy2");
-  copy2.addEventListener("click", async () => {
-    await navigator.clipboard.writeText(document.getElementById("oneliner").textContent);
-    copy2.textContent = "Copied"; setTimeout(() => (copy2.textContent = "Copy"), 1500);
-  });
+  for (const b of document.querySelectorAll("[data-copy]")) {
+    b.addEventListener("click", async () => {
+      await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent);
+      b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1500);
+    });
+  }
+  const tabs = [...document.querySelectorAll(".tab")];
+  const show = (name) => {
+    for (const t of tabs) {
+      const on = t.dataset.tab === name;
+      t.setAttribute("aria-selected", on);
+      document.getElementById("tab-" + t.dataset.tab).hidden = !on;
+    }
+  };
+  for (const t of tabs) t.addEventListener("click", () => { show(t.dataset.tab); history.replaceState(null, "", "#" + t.dataset.tab); });
+  const wanted = location.hash.slice(1);
+  show(tabs.some((t) => t.dataset.tab === wanted) ? wanted : /Android/i.test(navigator.userAgent) ? "android" : "windows");
+
   const base = "https://github.com/zerobun0/sunbird-plugins/releases/latest/download/";
   // scripts/build-index.mjs writes the same index next to this page.
   fetch("external.json").then((r) => r.ok ? r.json() : []).then((list) => {
